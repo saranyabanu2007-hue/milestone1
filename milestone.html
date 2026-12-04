@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f2f5;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: blue;
+        }
+
+        input, select, button {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .income {
+            color: green;
+        }
+
+        .expense {
+            color: red;
+        }
+
+        li {
+            list-style: none;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Personal Expense Tracker</h2>
+
+    <h3>Balance: ₹<span id="balance">0</span></h3>
+
+    <p class="income">
+        Income: ₹<span id="income">0</span>
+    </p>
+
+    <p class="expense">
+        Expenses: ₹<span id="expense">0</span>
+    </p>
+
+    <h3>Add Transaction</h3>
+
+    <input type="text" id="description"
+           placeholder="Enter Description">
+
+    <input type="number" id="amount"
+           placeholder="Enter Amount">
+
+    <select id="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+    </select>
+
+    <button onclick="addTransaction()">
+        Add Transaction
+    </button>
+
+    <h3>Transaction History</h3>
+
+    <ul id="history"></ul>
+
+</div>
+
+<script>
+    let totalIncome = 0;
+    let totalExpense = 0;
+
+    function addTransaction() {
+
+        let desc = document.getElementById("description").value;
+        let amount = Number(document.getElementById("amount").value);
+        let type = document.getElementById("type").value;
+
+        if (desc.trim() === "" || amount <= 0 ||
+            !Number.isFinite(amount)) {
+            alert("Enter valid details!");
+            return;
+        }
+
+        let li = document.createElement("li");
+
+        if (type === "income") {
+            totalIncome += amount;
+            li.className = "income";
+            li.innerHTML = desc + " : +₹" + amount;
+        }
+        else {
+            totalExpense += amount;
+            li.className = "expense";
+            li.innerHTML = desc + " : -₹" + amount;
+        }
+
+        document.getElementById("history").appendChild(li);
+
+        document.getElementById("income").innerHTML = totalIncome;
+        document.getElementById("expense").innerHTML = totalExpense;
+
+        let balance = totalIncome - totalExpense;
+
+        document.getElementById("balance").innerHTML = balance;
+
+        document.getElementById("description").value = "";
+        document.getElementById("amount").value = "";
+    }
+</script>
+
+</body>
+</html>
